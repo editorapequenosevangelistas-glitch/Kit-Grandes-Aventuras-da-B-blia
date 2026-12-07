@@ -1,0 +1,397 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Grandes Aventuras da Bíblia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: página de vendas de coluna única, faixas coloridas alternadas, cartões arredondados e botão de compra repetido. */
+:root {
+  --azul: #17458B;
+  --azul-fundo: #17458B;
+  --amarelo: #FFC629;
+  --coral: #F15A43;
+  --coral-sombra: #B93A27;
+  --creme: #FFF7E8;
+  --bg: #FFF7E8;
+  --bg-alt: #FFFFFF;
+  --card: #FFFFFF;
+  --fg: #26334B;
+  --muted: #55627C;
+  --line: #EADFC8;
+  --titulo: #17458B;
+  --check: #2E9D5B;
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1B33; --bg-alt: #13223F; --card: #1A2B4D; --fg: #F3EFE6; --muted: #AAB5CC; --line: #2B3D63;
+    --titulo: #FFC629; --azul-fundo: #1B4F9E; --check: #5ED48F; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1B33; --bg-alt: #13223F; --card: #1A2B4D; --fg: #F3EFE6; --muted: #AAB5CC; --line: #2B3D63;
+  --titulo: #FFC629; --azul-fundo: #1B4F9E; --check: #5ED48F; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 17px; line-height: 1.55;
+  padding-bottom: 76px;
+}
+h1, h2, h3 { font-family: var(--f-display); font-weight: 800; line-height: 1.08; text-wrap: balance; margin: 0; }
+h2 { color: var(--titulo); font-size: clamp(1.9rem, 5.6vw, 2.7rem); text-align: center; }
+h3 { font-size: 1.25rem; }
+p { margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 56px; }
+.alt { background: var(--bg-alt); }
+.lead { text-align: center; color: var(--muted); max-width: 40rem; margin: 12px auto 0; font-size: 1.05rem; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+
+/* topo */
+.topbar { background: var(--amarelo); color: #26334B; font-weight: 800; font-size: .95rem; }
+.topbar .wrap { display: flex; flex-wrap: wrap; gap: 4px 22px; justify-content: center; padding-block: 9px; }
+
+/* hero */
+.hero { background: var(--azul-fundo); color: #fff; position: relative; overflow: hidden; padding-block: 36px 52px; }
+.hero::before { content: ""; position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 72% 40%, rgba(255,255,255,.06) 0 7deg, transparent 7deg 14deg); }
+.hero .wrap { position: relative; display: grid; gap: 30px; grid-template-columns: 1.1fr .9fr; align-items: center; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tag { background: #fff; color: #17458B; font-weight: 800; font-size: .85rem; padding: 5px 13px; border-radius: 99px; }
+.tag.am { background: var(--amarelo); color: #26334B; }
+.hero h1 { font-size: clamp(2.2rem, 7.4vw, 3.7rem); color: #fff; }
+.hero h1 em { font-style: normal; color: var(--amarelo); }
+.hero .sub { margin-top: 16px; font-size: 1.1rem; max-width: 33rem; color: #EAF1FF; }
+.checks { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 9px; }
+.checks li { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; }
+.checks li::before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--amarelo); color: #26334B; display: grid; place-items: center; font-weight: 900; font-size: .9rem; margin-top: 1px; }
+.cta-box { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--coral); color: #fff; text-decoration: none; font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; padding: 14px 30px; border-radius: 99px; box-shadow: 0 5px 0 var(--coral-sombra); transition: transform .12s, box-shadow .12s; }
+.cta:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--coral-sombra); }
+.cta:active { transform: translateY(5px); box-shadow: 0 0 0 var(--coral-sombra); }
+.preco { line-height: 1; }
+.preco small { display: block; font-size: .85rem; font-weight: 700; opacity: .85; margin-bottom: 3px; }
+.preco strong { font-family: var(--f-display); font-size: 2.6rem; color: var(--amarelo); }
+.micro { margin-top: 14px; font-size: .92rem; color: #D9E6FF; font-weight: 600; }
+.capa-box { position: relative; justify-self: center; width: min(100%, 340px); }
+.capa-box img.capa { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.4); transform: rotate(2.5deg); border: 5px solid #fff; background: #fff; }
+.capa-box .selo { position: absolute; top: -14px; right: -10px; background: var(--amarelo); color: #26334B; font-family: var(--f-display); font-weight: 800; padding: 6px 14px; border-radius: 99px; font-size: .95rem; transform: rotate(6deg); box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+.capa-box .selo2 { top: auto; bottom: 22px; right: -12px; background: #fff; color: #17458B; transform: rotate(-4deg); }
+.capa-box svg { position: absolute; left: -48px; bottom: -26px; width: 112px; height: auto; filter: drop-shadow(0 6px 6px rgba(0,0,0,.3)); }
+
+/* galeria */
+.galeria-wrap { position: relative; margin-top: 30px; }
+.galeria { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 20px; scrollbar-width: thin; }
+.galeria figure { margin: 0; flex: 0 0 min(72%, 250px); scroll-snap-align: start; min-width: 0; }
+.galeria img { width: 100%; display: block; border-radius: 12px; border: 3px solid var(--line); background: #fff; }
+.galeria figcaption { margin-top: 9px; font-weight: 800; text-align: center; font-size: .98rem; }
+.galeria figcaption small { display: block; font-weight: 600; color: var(--muted); font-size: .85rem; }
+.nav { display: flex; gap: 10px; justify-content: center; margin-top: 4px; }
+.nav button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--azul); background: var(--card); color: var(--azul); font-size: 1.3rem; font-weight: 900; cursor: pointer; }
+:root[data-theme="dark"] .nav button { color: var(--amarelo); border-color: var(--amarelo); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav button { color: var(--amarelo); border-color: var(--amarelo); } }
+
+/* grades */
+.grid { display: grid; gap: 16px; margin-top: 32px; }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 22px 20px; }
+.card .ico { font-size: 2rem; line-height: 1; }
+.card h3 { margin-top: 10px; color: var(--titulo); }
+.card p { margin-top: 6px; color: var(--muted); font-size: .98rem; }
+.card .num { font-family: var(--f-display); font-size: 2.6rem; font-weight: 800; color: var(--coral); line-height: 1; }
+.card.destaque { background: var(--amarelo); border-color: var(--amarelo); color: #26334B; }
+.card.destaque h3, .card.destaque p, .card.destaque .num { color: #26334B; }
+
+/* histórias */
+.hist { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hist li { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.hist b { display: block; font-family: var(--f-display); font-size: 1.1rem; color: var(--titulo); line-height: 1.15; }
+.hist span { color: var(--muted); font-size: .9rem; font-weight: 700; }
+
+/* duas idades */
+.idades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+.idade { border-radius: 24px; padding: 26px 24px; border: 3px dashed; background: var(--card); }
+.idade.a { border-color: var(--coral); } .idade.b { border-color: var(--azul); }
+:root[data-theme="dark"] .idade.b { border-color: var(--amarelo); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .idade.b { border-color: var(--amarelo); } }
+.idade .faixa { display: inline-block; color: #fff; font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; padding: 3px 16px; border-radius: 99px; }
+.idade.a .faixa { background: var(--coral); } .idade.b .faixa { background: var(--azul); }
+.idade ul { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.fotos2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.fotos2 img { width: 100%; border-radius: 10px; border: 2px solid var(--line); background: #fff; display: block; }
+
+/* jogos */
+.jogos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+.jogo { text-align: center; }
+.jogo img { width: 100%; border-radius: 12px; border: 3px solid var(--line); background: #fff; display: block; }
+.jogo b { display: block; margin-top: 8px; font-family: var(--f-display); font-size: 1.1rem; color: var(--titulo); }
+.jogo span { color: var(--muted); font-size: .9rem; }
+
+/* passos */
+.passos { counter-reset: p; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; }
+.passo { text-align: center; background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 24px 18px; }
+.passo::before { counter-increment: p; content: counter(p); display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 50%; background: var(--coral); color: #fff; font-family: var(--f-display); font-size: 1.9rem; font-weight: 800; }
+.passo h3 { color: var(--titulo); } .passo p { margin-top: 6px; color: var(--muted); font-size: .98rem; }
+
+/* oferta */
+.oferta { background: var(--azul-fundo); color: #fff; }
+.oferta h2 { color: #fff; }
+.box { max-width: 560px; margin: 30px auto 0; background: var(--card); color: var(--fg); border-radius: 28px; padding: 30px 24px 28px; text-align: center; border: 5px solid var(--amarelo); }
+.box .checks { text-align: left; margin-top: 4px; }
+.box .checks li::before { background: var(--check); color: #fff; }
+.box .preco { margin: 22px 0 4px; }
+.box .preco small { color: var(--muted); }
+.box .preco strong { font-size: 3.6rem; color: var(--coral); }
+.box .cta { width: 100%; margin-top: 14px; }
+.box .seguro { margin-top: 14px; color: var(--muted); font-weight: 700; font-size: .92rem; }
+.garantia { margin-top: 18px; background: var(--creme); color: #26334B; border-radius: 16px; padding: 12px 14px; font-weight: 700; font-size: .95rem; text-align: left; display: flex; gap: 10px; align-items: flex-start; }
+.garantia b { color: #17458B; }
+.oferta .biblu { display: block; margin: 0 auto 12px; width: 110px; }
+
+/* faq */
+.faq { max-width: 740px; margin: 30px auto 0; display: grid; gap: 10px; }
+details { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 0 20px; }
+summary { cursor: pointer; font-weight: 800; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.5rem; color: var(--coral); font-weight: 900; flex: none; }
+details[open] summary::after { content: "–"; }
+details p { padding-bottom: 16px; color: var(--muted); }
+
+footer { background: #0E2F63; color: #CFE0FF; text-align: center; padding-block: 30px; font-size: .9rem; }
+footer img { width: 96px; display: block; margin: 0 auto 10px; }
+
+/* barra fixa mobile */
+.sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--card); border-top: 2px solid var(--line); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: none; align-items: center; justify-content: space-between; gap: 12px; }
+.sticky .p { white-space: nowrap; line-height: 1.05; font-weight: 800; font-size: .8rem; color: var(--muted); }
+.sticky .p strong { display: block; font-family: var(--f-display); font-size: 1.6rem; color: var(--coral); }
+.sticky .cta { font-size: 1.05rem; padding: 11px 22px; }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .capa-box { margin: 18px auto 20px; width: min(74%, 270px); }
+  .capa-box svg { left: -34px; width: 88px; }
+  .g4, .hist, .jogos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3, .passos, .idades { grid-template-columns: minmax(0, 1fr); }
+  .sticky { display: flex; }
+  section { padding-block: 44px; }
+}
+@media (max-width: 420px) {
+  .cta { width: 100%; }
+  .cta-box { flex-direction: column; align-items: stretch; text-align: center; }
+  .hist, .g4, .jogos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cta { transition: none; } }
+
+.turma-sec { background:#fff; padding:54px 0 46px; text-align:center; }
+.turma-sec h2 { font-family: var(--f-display); font-size: clamp(26px,4vw,38px); color: var(--azul); margin-bottom:6px; }
+.turma-sec p.l { max-width:620px; margin:0 auto 22px; color:#55627C; }
+.turma-sec img { width:min(100%,860px); height:auto; display:block; margin:0 auto; }
+.turma-sec .nomes { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.turma-sec .nomes span { background:#FFF7E8; color:#17458B; font-weight:800; padding:6px 16px; border-radius:99px; font-size:15px; }
+</style>
+
+<div class="topbar"><div class="wrap"><span>⚡ Entrega imediata no seu e-mail</span><span>🖨️ Imprima à vontade</span></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="tags"><span class="tag am">Fé e diversão juntas</span><span class="tag">2 a 8 anos</span><span class="tag">48 páginas</span></div>
+      <h1>Ensine a Palavra de Deus de uma maneira <em>divertida!</em> ✨</h1>
+      <p class="sub">Grandes Aventuras da Bíblia é um kit de atividades para imprimir. O Biblu conta 8 histórias bíblicas, faz perguntas e convida a criança para jogos, atividades e desenhos para colorir, com versões para 2–4 e 5–8 anos.</p>
+      <ul class="checks">
+        <li>Kit em PDF A4, com versão colorida e versão econômica</li>
+        <li>Uso ilimitado: imprima quantas vezes quiser</li>
+        <li>Ideal para casa, igreja e Ministério Infantil</li>
+        <li>Entrega imediata no e-mail após a confirmação do pagamento</li>
+      </ul>
+      <div class="cta-box">
+        <a class="cta" href="#oferta" data-cta>Quero o kit agora 👉</a>
+        <div class="preco"><small>Por apenas</small><strong>R$ 27,90</strong></div>
+      </div>
+      <p class="micro">48 páginas em PDF • 2 a 8 anos • pagamento único • sem assinatura e sem frete</p>
+    </div>
+    <div class="capa-box">
+      <img class="capa" src="img/capa.jpg" alt="Capa do kit Grandes Aventuras da Bíblia, com o Biblu, a Luci, o Vicente e o Tito" width="560" height="792">
+      <span class="selo">48 páginas ✏️</span>
+      <span class="selo selo2">PDF para imprimir 🖨️</span>
+    </div>
+  </div>
+</header>
+
+<section class="turma-sec" id="turma">
+  <div class="wrap">
+    <h2>Conheça a turma do Biblu</h2>
+    <p class="l">Uma turma de amigos que acompanha a criança em cada história, com carinho, perguntas e brincadeiras.</p>
+    <img src="img/turma.jpg" alt="Biblu, Luci, Vicente e Tito, a turma do kit Grandes Aventuras da Bíblia" loading="lazy" width="1312" height="552">
+    <div class="nomes"><span>Biblu, o livrinho que conta</span><span>Luci</span><span>Vicente</span><span>Tito, o elefantinho</span></div>
+  </div>
+</section>
+
+<section id="dentro">
+  <div class="wrap">
+    <h2>Veja por dentro 👀</h2>
+    <p class="lead">Estas são páginas reais do kit. Deslize para ver histórias, atividades, jogos e o certificado.</p>
+    <div class="galeria-wrap">
+      <div class="galeria" id="galeria" tabindex="0" aria-label="Galeria de páginas do kit">
+        <figure><img src="img/historia.jpg" alt="Página da história da Criação, contada pelo Biblu" loading="lazy"><figcaption>Biblu conta a história<small>8 histórias bíblicas</small></figcaption></figure>
+        <figure><img src="img/atividade-2-4.jpg" alt="Página de atividades para crianças de 2 a 4 anos" loading="lazy"><figcaption>Atividades de 2 a 4 anos<small>ligar, pintar, encontrar e contar</small></figcaption></figure>
+        <figure><img src="img/atividade-5-8.jpg" alt="Página de atividades para crianças de 5 a 8 anos" loading="lazy"><figcaption>Atividades de 5 a 8 anos<small>labirintos, palavras e sequências</small></figcaption></figure>
+        <figure><img src="img/colorir.jpg" alt="Desenho para colorir da história" loading="lazy"><figcaption>Desenhos para colorir<small>linhas nítidas e espaço para criar</small></figcaption></figure>
+        <figure><img src="img/memoria.jpg" alt="Cartas do jogo da memória do Biblu" loading="lazy"><figcaption>Jogo da memória<small>12 pares para recortar</small></figcaption></figure>
+        <figure><img src="img/trilha.jpg" alt="Tabuleiro da trilha das aventuras" loading="lazy"><figcaption>Trilha das aventuras<small>tabuleiro de 25 casas</small></figcaption></figure>
+        <figure><img src="img/desafio.jpg" alt="Cartas de perguntas do desafio do Biblu" loading="lazy"><figcaption>Desafio do Biblu<small>12 cartas de perguntas</small></figcaption></figure>
+        <figure><img src="img/certificado.jpg" alt="Certificado de Pequeno Evangelista" loading="lazy"><figcaption>Certificado<small>para a criança guardar</small></figcaption></figure>
+        <figure><img src="img/conquistas.jpg" alt="Quadro de conquistas com as 8 histórias" loading="lazy"><figcaption>Quadro de conquistas<small>uma estrela por história</small></figcaption></figure>
+      </div>
+      <div class="nav"><button type="button" id="prev" aria-label="Página anterior">‹</button><button type="button" id="next" aria-label="Próxima página">›</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>O que tem dentro 🎁</h2>
+    <p class="lead">Não é só uma apostila de desenhos. É um kit completo para a criança ouvir, brincar e lembrar da história.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ico">📖</div><h3>8 histórias ilustradas</h3><p>Contadas pelo Biblu, com uma pergunta para conversar e uma lição que a criança entende.</p></div>
+      <div class="card"><div class="ico">✏️</div><h3>16 páginas de atividades</h3><p>8 para crianças de 2 a 4 anos e 8 para crianças de 5 a 8 anos, com dificuldade crescente.</p></div>
+      <div class="card"><div class="ico">🎨</div><h3>8 desenhos para colorir</h3><p>Um por história, com linhas nítidas e poucos detalhes pequenos.</p></div>
+      <div class="card"><div class="ico">🎲</div><h3>4 jogos bíblicos</h3><p>Jogo da memória, trilha das aventuras, organize a história e desafio do Biblu.</p></div>
+      <div class="card"><div class="ico">🏅</div><h3>Certificado e conquistas</h3><p>Certificado de Pequeno Evangelista e quadro para marcar cada história concluída.</p></div>
+      <div class="card"><div class="ico">👨‍👩‍👧</div><h3>Guia para pais e professores</h3><p>Como conduzir cada história, dicas por idade e gabarito de todas as atividades.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>8 histórias da Bíblia 📚</h2>
+    <p class="lead">Adaptações originais para crianças, com a referência bíblica de cada uma para você ler no texto da sua preferência.</p>
+    <ul class="hist">
+      <li><b>A criação do mundo</b><span>Gênesis 1–2</span></li>
+      <li><b>A arca de Noé</b><span>Gênesis 6–9</span></li>
+      <li><b>Moisés e o Mar Vermelho</b><span>Êxodo 13–14</span></li>
+      <li><b>Davi e Golias</b><span>1 Samuel 17</span></li>
+      <li><b>Daniel na cova dos leões</b><span>Daniel 6</span></li>
+      <li><b>Jonas e o grande peixe</b><span>Jonas 1–3</span></li>
+      <li><b>O nascimento de Jesus</b><span>Lucas 2:1–20</span></li>
+      <li><b>Jesus ama as crianças</b><span>Marcos 10:13–16</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Duas idades, uma aventura 👧👦</h2>
+    <p class="lead">Cada história traz uma página para cada faixa etária. Irmãos e turmas mistas aprendem juntos.</p>
+    <div class="idades">
+      <div class="idade a"><span class="faixa">2 a 4 anos</span>
+        <ul><li>Figuras grandes e instruções que o adulto lê em voz alta</li><li>Ligar, pintar, encontrar e contar</li><li>Atividades curtas, para pouca paciência e muita curiosidade</li></ul></div>
+      <div class="idade b"><span class="faixa">5 a 8 anos</span>
+        <ul><li>Labirintos, caça-palavras e completar palavras</li><li>Ordenar os acontecimentos da história</li><li>Perguntas de interpretação com espaço para responder</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Para quem é 💛</h2>
+    <div class="grid g4">
+      <div class="card"><div class="ico">🏠</div><h3>Famílias cristãs</h3><p>Pais que querem ensinar a Bíblia em casa sem transformar em obrigação.</p></div>
+      <div class="card"><div class="ico">👵</div><h3>Avós e padrinhos</h3><p>Um presente simples para fazer junto com a criança no fim de semana.</p></div>
+      <div class="card"><div class="ico">⛪</div><h3>Ministério Infantil</h3><p>Líderes e voluntários que precisam de material pronto para a aula.</p></div>
+      <div class="card"><div class="ico">🍎</div><h3>Professores e educadores</h3><p>Escola bíblica, reforço e atividades em grupo com crianças pequenas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Por que as famílias vão gostar 🥰</h2>
+    <div class="grid g4">
+      <div class="card"><div class="ico">📵</div><h3>Menos tela</h3><p>A criança troca o celular por lápis, jogos e histórias na mesa.</p></div>
+      <div class="card"><div class="ico">😄</div><h3>Bíblia sem cansar</h3><p>O Biblu conversa com a criança e transforma cada história em brincadeira.</p></div>
+      <div class="card"><div class="ico">💰</div><h3>Barato e com propósito</h3><p>Um kit completo por R$ 27,90, que rende muitas tardes.</p></div>
+      <div class="card"><div class="ico">🖨️</div><h3>Imprima à vontade</h3><p>Perdeu a folha ou chegou outro irmão? Imprima de novo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como funciona ⚡</h2>
+    <div class="passos">
+      <div class="passo"><h3>Compre o kit</h3><p>Pagamento único, em ambiente seguro.</p></div>
+      <div class="passo"><h3>Receba no e-mail</h3><p>Os 5 arquivos chegam logo após a confirmação do pagamento.</p></div>
+      <div class="passo"><h3>Imprima e brinque</h3><p>Folha A4, impressora comum e uma história por vez.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <h2>Leve hoje mesmo 🎉</h2>
+    <div class="box">
+      <img class="biblu" src="img/biblu.png" alt="Biblu, o guia das histórias" width="110" height="110">
+      <ul class="checks">
+        <li>Apostila principal com 48 páginas (PDF)</li>
+        <li>Versão econômica para imprimir com pouca tinta (PDF)</li>
+        <li>Jogos para imprimir (PDF)</li>
+        <li>Certificado e quadro de conquistas (PDF)</li>
+        <li>Guia para pais e professores com gabaritos (PDF)</li>
+      </ul>
+      <div class="preco"><small>Pagamento único de</small><strong>R$ 27,90</strong></div>
+      <a class="cta" href="#" data-cta>Quero o kit agora 👉</a>
+      <p class="seguro">🔒 Compra segura • Entrega automática no e-mail</p>
+      <div class="garantia"><span>🛡️</span><span><b>Garantia de 7 dias.</b> Se o material não for o que você esperava, peça o reembolso dentro de 7 dias após a compra.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Dúvidas frequentes 🤔</h2>
+    <div class="faq">
+      <details><summary>Como recebo o material?</summary><p>Logo após a confirmação do pagamento, os arquivos em PDF chegam no e-mail usado na compra. Se não aparecerem na caixa de entrada, confira o spam.</p></details>
+      <details><summary>Qual é a idade indicada?</summary><p>De 2 a 8 anos. As atividades de 2 a 4 anos são feitas com a ajuda de um adulto, e as de 5 a 8 anos podem ser feitas com mais autonomia.</p></details>
+      <details><summary>Posso imprimir mais de uma vez?</summary><p>Sim. Você imprime quantas vezes quiser para a sua família ou para a sua turma. A revenda e o compartilhamento dos arquivos não são permitidos.</p></details>
+      <details><summary>Preciso de impressora?</summary><p>Você precisa imprimir em papel A4, em casa, na igreja ou em uma gráfica. A versão econômica usa pouca tinta e funciona bem em impressão preto e branco.</p></details>
+      <details><summary>Posso usar na igreja ou na escola bíblica?</summary><p>Pode. O kit foi pensado para casa e para o Ministério Infantil, e traz um guia para pais e professores.</p></details>
+      <details><summary>Qual tradução da Bíblia o material usa?</summary><p>As histórias são textos originais, escritos para crianças. Cada uma traz a referência de capítulos e versículos para você ler na tradução de sua preferência.</p></details>
+      <details><summary>Como funciona o reembolso?</summary><p>Você tem 7 dias após a compra para pedir o reembolso, sem complicação.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Pequenos Evangelistas" width="96" height="96">
+    <p>Pequenos Evangelistas • Grandes Aventuras da Bíblia</p>
+    <p style="margin-top:6px">Produto digital em PDF. Nenhum item físico é enviado.</p>
+  </div>
+</footer>
+
+<div class="sticky"><div class="p">Kit completo<strong>R$ 27,90</strong></div><a class="cta" href="#oferta" data-cta>Quero o kit 👉</a></div>
+
+<script>
+// Cole aqui o link de checkout da Ticto. Enquanto estiver vazio, os botões levam à seção da oferta.
+var CHECKOUT_URL = "https://checkout.ticto.app/O2DE0300B";
+(function () {
+  var links = document.querySelectorAll("[data-cta]");
+  for (var i = 0; i < links.length; i++) {
+    if (CHECKOUT_URL) { links[i].href = CHECKOUT_URL; links[i].target = "_blank"; links[i].rel = "noopener"; }
+  }
+  var g = document.getElementById("galeria");
+  function step(dir) { g.scrollBy({ left: dir * (g.firstElementChild.getBoundingClientRect().width + 16), behavior: "smooth" }); }
+  document.getElementById("prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("next").addEventListener("click", function () { step(1); });
+  g.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+})();
+</script>
+
+</body></html>
