@@ -216,34 +216,73 @@ footer a { color:#fff; font-weight:700; }
   .video-sec .txt .checks { text-align:left; display:inline-grid; }
   .phone { order:2; }
 }
+
+/* ===== novo topo ===== */
+.topbar .wrap { padding-block:8px; font-size:.88rem; flex-wrap:nowrap; gap:10px; }
+.topbar .dot { opacity:.5 }
+.hero2 { position:relative; overflow:hidden; background:linear-gradient(180deg,#7CCBFF 0%,#BFE9FF 55%,#EAFBF3 100%); color:#17458B; padding:26px 0 0; }
+.hero2::before { content:""; position:absolute; right:-70px; top:-70px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,#FFF7B0 0 38%,#FFD43B 42%,rgba(255,214,60,.0) 70%); }
+.hero2::after { content:""; position:absolute; left:-10%; right:-10%; bottom:-60px; height:230px; background:linear-gradient(180deg,#8EDD5C,#4FB542); border-radius:50% 50% 0 0 / 70% 70% 0 0; }
+.hero2 .wrap { position:relative; z-index:1; display:grid; gap:14px 36px; grid-template-columns:1fr; grid-template-areas:"copy" "art" "buy" "perks"; padding-bottom:30px; }
+.hero2 .copy { grid-area:copy; text-align:center; }
+.hero2 .art { grid-area:art; }
+.hero2 .buy { grid-area:buy; }
+.hero2 .perks { grid-area:perks; }
+.h2tags { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:12px; }
+.h2tags span { background:#fff; color:#17458B; font-weight:800; font-size:.86rem; padding:6px 14px; border-radius:99px; box-shadow:0 2px 0 rgba(23,69,139,.15); }
+.h2tags span.a { background:#FFC629; }
+.hero2 h1 { font-family:var(--f-display); font-weight:800; line-height:1.04; font-size:clamp(2.1rem,9.4vw,3.6rem); color:#17458B; text-shadow:0 3px 0 rgba(255,255,255,.75); }
+.hero2 h1 em { font-style:normal; color:#F15A43; }
+.hero2 .sub { margin-top:12px; font-size:1.08rem; color:#27467a; font-weight:700; }
+.hero2 .art img { display:block; width:100%; max-width:560px; height:auto; margin:0 auto; filter:drop-shadow(0 10px 14px rgba(23,69,139,.25)); }
+.hero2 .buy { background:#fff; border-radius:26px; padding:16px 18px 14px; box-shadow:0 10px 0 rgba(23,69,139,.14),0 18px 34px rgba(23,69,139,.18); text-align:center; }
+.hero2 .pr { display:flex; align-items:center; justify-content:center; gap:16px; }
+.hero2 .pr small { display:block; font-weight:800; color:#6b7690; font-size:.85rem; }
+.hero2 .pr strong { font-family:var(--f-display); font-size:2.7rem; line-height:1; color:#F15A43; }
+.selo3 { background:#FFC629; color:#26334B; font-weight:900; font-size:.8rem; line-height:1.1; text-align:center; padding:8px 12px; border-radius:16px; transform:rotate(-5deg); box-shadow:0 3px 0 rgba(0,0,0,.15); }
+.hero2 .buy .cta { width:100%; margin-top:10px; font-size:1.35rem; padding:15px 20px; }
+.hero2 .trust { margin-top:9px; font-size:.82rem; font-weight:700; color:#6b7690; }
+.hero2 .perks { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; padding-bottom:12px; }
+.hero2 .perks li { background:rgba(255,255,255,.95); border-radius:18px; padding:11px 12px; display:grid; grid-template-columns:auto 1fr; column-gap:10px; align-items:center; box-shadow:0 3px 0 rgba(23,69,139,.12); }
+.hero2 .perks i { grid-row:span 2; font-style:normal; font-size:1.7rem; }
+.hero2 .perks b { font-size:.98rem; color:#17458B; line-height:1.1; }
+.hero2 .perks span { font-size:.78rem; color:#5a6682; font-weight:700; line-height:1.15; }
+@media (min-width:861px) {
+  .hero2 { padding:44px 0 0; }
+  .hero2 .wrap { grid-template-columns:1.02fr .98fr; grid-template-areas:"copy art" "buy art" "perks art"; align-items:center; padding-bottom:60px; }
+  .hero2 .copy { text-align:left; } .h2tags { justify-content:flex-start; }
+  .hero2 .buy { max-width:480px; }
+  .hero2 .perks { grid-template-columns:repeat(4,1fr); max-width:640px; }
+  .hero2 .perks li { grid-template-columns:1fr; text-align:center; row-gap:2px; } .hero2 .perks i { grid-row:auto; }
+  .hero2 .art { grid-row:1 / span 3; }
+}
+@media (max-width:420px) { .topbar .wrap { font-size:.8rem; } .hero2 .pr strong { font-size:2.4rem; } }
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span>⚡ Entrega imediata no seu e-mail</span><span>🖨️ Imprima à vontade</span></div></div>
+<div class="topbar"><div class="wrap"><span>⚡ Entrega imediata no e-mail</span><span class="dot">•</span><span>🖨️ Imprima à vontade</span></div></div>
 
-<header class="hero">
+<header class="hero2">
   <div class="wrap">
-    <div>
-      <div class="tags"><span class="tag am">Fé e diversão juntas</span><span class="tag">2 a 8 anos</span><span class="tag">48 páginas</span></div>
-      <h1>Ensine a Palavra de Deus de uma maneira <em>divertida!</em> ✨</h1>
-      <p class="sub">Grandes Aventuras da Bíblia é um kit de atividades para imprimir. O Biblu conta 8 histórias bíblicas, faz perguntas e convida a criança para jogos, atividades e desenhos para colorir, com versões para 2–4 e 5–8 anos.</p>
-      <ul class="checks">
-        <li>Kit em PDF A4, com versão colorida e versão econômica</li>
-        <li>Uso ilimitado: imprima quantas vezes quiser</li>
-        <li>Ideal para casa, igreja e Ministério Infantil</li>
-        <li>Entrega imediata no e-mail após a confirmação do pagamento</li>
-      </ul>
-      <div class="cta-box">
-        <a class="cta" href="#oferta" data-cta>Quero o kit agora 👉</a>
-        <div class="preco"><small>Por apenas</small><strong>R$ 27,90</strong></div>
-      </div>
-      <p class="micro">48 páginas em PDF • 2 a 8 anos • pagamento único • sem assinatura e sem frete</p>
+    <div class="copy">
+      <div class="h2tags"><span class="a">2 a 8 anos</span><span>48 páginas</span><span>PDF para imprimir</span></div>
+      <h1>Ensine a Bíblia de um jeito <em>divertido</em> ✨</h1>
+      <p class="sub">Kit com <b>48 páginas</b> de histórias, jogos e atividades com o Biblu e sua turma.</p>
     </div>
-    <div class="capa-box">
-      <img class="capa" src="img/capa.jpg" alt="Capa do kit Grandes Aventuras da Bíblia, com o Biblu, a Luci, o Vicente e o Tito" width="560" height="792">
-      <span class="selo">48 páginas ✏️</span>
-      <span class="selo selo2">PDF para imprimir 🖨️</span>
+    <div class="art">
+      <img src="img/hero.webp" alt="Kit Grandes Aventuras da Bíblia com a capa, páginas de atividades e os personagens Biblu, Luci, Vicente e Tito" width="900" height="794">
     </div>
+    <div class="buy">
+      <div class="pr"><div><small>Pagamento único</small><strong>R$ 27,90</strong></div><span class="selo3">Entrega<br>imediata</span></div>
+      <a class="cta" href="#oferta" data-cta>Quero o kit agora 👉</a>
+      <p class="trust">🔒 Compra segura &nbsp;•&nbsp; 🛡️ Garantia de 7 dias</p>
+    </div>
+    <ul class="perks">
+      <li><i>📖</i><b>8 histórias</b><span>contadas pelo Biblu</span></li>
+      <li><i>✏️</i><b>16 atividades</b><span>de 2 a 8 anos</span></li>
+      <li><i>🎲</i><b>4 jogos</b><span>para recortar</span></li>
+      <li><i>🏅</i><b>Certificado</b><span>e quadro de conquistas</span></li>
+    </ul>
   </div>
 </header>
 
